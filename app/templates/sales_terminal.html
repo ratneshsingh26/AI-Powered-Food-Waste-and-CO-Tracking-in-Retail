@@ -1,0 +1,25 @@
+<!-- app/templates/sales_terminal.html (New Redesigned Version) -->
+{% extends "layout.html" %}
+
+{% block content %}
+<!-- This container centers the content both vertically and horizontally -->
+<div class="d-flex align-items-center justify-content-center text-center" style="min-height: 70vh;">
+    
+    <div class="col-lg-6 col-md-8">
+        <h1 class="display-4 fw-bold">Sales Terminal</h1>
+        <p class="lead text-muted mb-4">
+            This simulates an RFID scanner. Enter a valid tag for an "In Stock" item and click "Sell Item" to record the sale.
+        </p>
+
+        <form method="POST" action="{{ url_for('main.sales_terminal') }}">
+            <div class="input-group input-group-lg mb-3">
+                <input type="text" name="rfid_tag" class="form-control" placeholder="Enter or paste RFID tag here..." autofocus>
+                <button class="btn btn-primary" type="submit">
+                    <i class="bi bi-cart-check-fill me-2"></i>Sell Item
+                </button>
+            </div>
+        </form>
+    </div>
+
+</div>
+{% endblock %}
